@@ -383,24 +383,26 @@ nav ul li a.active{
     transform: translate(12px, 8px) rotate(1deg);
 }
 
-.heading {
+.heading{
     display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
+    align-items: flex-start;   /* top align the icon */
+    gap: 18px;
+    margin-bottom: 24px;
 }
 
-.heading-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: #fff;
+.heading-content{
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-    box-shadow: 0 8px 16px rgba(87, 30, 205, 0.05);
-    transition: transform 0.3s ease;
+    flex-direction: column;
+}
+
+.heading h3{
+    font-size: 32px;
+    margin: 0;
+}
+
+.heading h2{
+    font-size: 48px;
+    margin-top: 6px;
 }
 
 .heading:hover .heading-icon {
@@ -412,23 +414,6 @@ nav ul li a.active{
     color: #571ECD;
 }
 
-.heading h3 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #571ECD;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin: 0;
-    line-height: 1.1;
-}
-
-.heading h2 {
-    font-size: 36px;
-    font-weight: 700;
-    color: #111;
-    line-height: 1.2;
-    margin: 4px 0 0;
-}
 
 /* Red Theme Styles */
 .heading.red h3 {
@@ -691,4 +676,339 @@ nav ul li a.active{
 .arrow{
     font-size:26px;
     color:#111;
+}
+
+.testimonial-section {
+    position: relative;
+    padding: 80px 5%;
+    background: #F8F8FA;
+    overflow: hidden;
+}
+
+.bg-circle {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.circle-1 {
+    width: 320px;
+    top: 20px;
+    left: -60px;
+}
+
+.circle-2 {
+    width: 200px;
+    top:60px;
+    left:10px;
+}
+
+.testimonial-heading {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.testimonial-heading h2{
+    margin-top:18px;
+    font-size:46px;
+    color:#111;
+
+}
+
+.testimonial-heading span {
+    color: #571ECD;
+}
+
+.testimonial-heading p{
+    margin-top:15px;
+    color:#666;
+    max-width: 600px;
+}
+
+.testimonial-container {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.testimonial-container::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonial-card {
+    flex: 0 1 350px;
+    min-width: 280px;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.testimonial-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card-top {
+    color: #571ECD;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.quote {
+    width: 50px;
+    height: 50px;
+    background: #ece7ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quote i{
+    color:#5746f0;
+    font-size:22px;
+}
+
+.card-top h4{
+    color:#5746f0;
+    font-size:17px;
+}
+
+.review{
+    color:#555;
+    line-height:1.6;
+    font-size:15px;
+}
+
+.stars{
+    margin:18px 0;
+    color:#f4b400;
+    letter-spacing:3px;
+}
+
+hr{
+    border:none;
+    height:2px;
+    background:#222;
+    margin-bottom:18px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.user i{
+    font-size:22px;
+}
+
+.user h5{
+    margin-bottom:2px;
+}
+
+.user span{
+    font-size:14px;
+    color:#555;
+}
+
+.dots{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:35px;
+    position: relative;
+    z-index: 2;
+}
+
+.dots span{
+    width:10px;
+    height:10px;
+    background:#d6d6d6;
+    border-radius:50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dots .active{
+    background: #571ECD;
+}
+
+@media (max-width: 992px) {
+    .testimonial-container {
+        justify-content: flex-start;
+    }
+    .testimonial-card {
+        flex: 0 0 calc((100% - 30px) / 2);
+    }
+    .testimonial-section {
+        padding: 60px 4%;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonial-card {
+        flex: 0 0 100%;
+    }
+    .testimonial-section {
+        padding: 50px 3%;
+    }
+}
+
+.insights{
+    position:relative;
+    padding:80px 90px;
+    overflow:hidden;
+}
+
+.shape-left{
+    position:absolute;
+    left:20px;
+    top:180px;
+    width:140px;
+    z-index:0;
+}
+
+.shape-right{
+    position:absolute;
+    right:40px;
+    bottom:80px;
+    width:150px;
+    z-index:0;
+}
+
+.section-heading{
+    text-align:center;
+    position:relative;
+    z-index:2;
+    margin-bottom:50px;
+}
+
+.section-heading h2{
+    margin:15px 0 10px;
+    font-size:42px;
+}
+
+.section-heading h2 span{
+    color:#5b34e6;
+}
+
+.section-heading p{
+    color:#666;
+}
+
+.insights-grid{
+    display:flex;
+    gap:25px;
+    position:relative;
+    z-index:2;
+}
+
+.large-card{
+    flex:1.05;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    border:1px solid #e4e4e4;
+}
+
+.large-card img{
+    width:100%;
+    display:block;
+}
+
+.card-content{
+    padding:18px;
+}
+
+.card-content h3{
+    margin:15px 0 10px;
+    font-size:24px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.5;
+    margin-bottom:18px;
+}
+
+.card-content h4{
+    font-size:18px;
+}
+
+.small-cards{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.small-card{
+    display:flex;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    border:1px solid #e4e4e4;
+}
+
+.small-card img{
+    width:150px;
+    object-fit:cover;
+}
+
+.small-card .card-content{
+    padding:18px;
+}
+
+.small-card h3{
+    font-size:24px;
+    margin:12px 0;
+}
+
+.small-card p{
+    font-size:15px;
+    color:#666;
+}
+
+.btn-wrapper{
+    text-align:center;
+    margin-top:40px;
+}
+
+.contact-btn{
+    background:#571ECD;
+    color:#fff;
+    border:none;
+    padding:16px 34px;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.contact-btn i{
+    margin-left:12px;
 }
